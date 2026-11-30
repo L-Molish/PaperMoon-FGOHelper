@@ -1,4 +1,4 @@
-# FGO抓包助手 v2.3.22 · PaperMoon
+# FGO抓包助手 v2.3.23 · PaperMoon
 
 <p align="center">
   <img src="docs/readme/banner.png" alt="PaperMoon · FGO 抓包助手" width="100%">
@@ -9,18 +9,18 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.3.22-4A90D9" alt="version">
+  <img src="https://img.shields.io/badge/version-2.3.23-4A90D9" alt="version">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4" alt="platform">
   <img src="https://img.shields.io/badge/emulator-MuMu%20%7C%20%E9%9B%B7%E7%94%B5-2EA043?logo=android&logoColor=white" alt="emulator">
   <img src="https://img.shields.io/badge/license-freeware-lightgrey" alt="license">
 </p>
 
 <p align="center">
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.22/PaperMoon.exe">⬇️ 下载</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.23/PaperMoon.exe">⬇️ 下载</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.22/instructions.txt">使用说明</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.23/instructions.txt">使用说明</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.22/SHA256SUMS.txt">文件校验</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.23/SHA256SUMS.txt">文件校验</a>
 </p>
 
 ## 目录
@@ -41,7 +41,7 @@
   <img src="docs/readme/shot-capture.png" alt="抓包界面" width="820">
 </p>
 
-- **原样保存**：直接存服务器返回的完整正文，不裁字段、不重编实例编号、不重新序列化 JSON。磁盘文件和剪贴板是同一份（国服存 `results/CN/`，日服存 `results/JP/`）。
+- **原样保存**：直接存服务器返回的完整正文，不裁字段、不重编实例编号、不重新序列化 JSON。磁盘文件和剪贴板是同一份（国服存 `results/CN/`，日服存 `results/JP/`，台服存 `results/TW/`）。
 - **能直接喂 Chaldea**：国服正文是 URL 转义的 Base64，日服一般是 JSON —— 程序和你常用的 [Chaldea](https://github.com/chalda-center/chaldea) 都能直接读，不用自己解码。
 - **自动点过标题画面**：用 Windows 自带的文字识别确认游戏停在哪个画面，自动点「请点击游戏界面」和标题登录；日服的日文加载提示改用固定文字图样比对，不需要另装日文 OCR。识别用的截图用完就删，不写进结果目录。
 - **这些得你自己来**：首次账号登录、验证码、用户协议确认，程序不会代你填，也不会留存任何凭证。
@@ -93,7 +93,7 @@
 
 | 模拟器 | 国服 | 日服 | 台服 |
 | --- | --- | --- | --- |
-| MuMu 安卓 12 ROOT | ✅ 已实测（普通网络 / FlClash / biubiu） | — | ✅ 已实测（普通网络，无需加速器） |
+| MuMu 安卓 12 ROOT | ✅ 已实测（普通网络 / FlClash / biubiu） | — | ✅ Google Play 版已实测（普通网络，无需加速器）；官网 / MyCard 版已接入自动适配，完整登录抓包待补测 |
 | MuMu 安卓 15 ROOT | ✅ 已实测（含重启后自动恢复证书） | ✅ 保持原有支持，本轮未重测 | — |
 | 雷电 14（安卓 14）ROOT | ✅ 已实测（普通网络 / FlClash / biubiu） | ✅ 已实测普通网络（加速器待测） | — |
 | 雷电 9（安卓 9）ROOT | ✅ 已实测（普通网络 / FlClash / biubiu） | — | — |
@@ -109,7 +109,7 @@
 - 华为（v2.3.7 起）
 - 魅族（v2.3.14 起）
 
-**台服（v2.3.7 起）**：小萌代理版本。实测**不需要加速器或代理**——台服流量走本机真实网络，程序按国服同样的直连流程抓取。首次启动会下载较多资源，耐心等游戏进入标题画面后开始抓包即可。
+**台服（v2.3.7 起，v2.3.23 起支持双渠道自动适配）**：小萌代理版本，包含 **Google Play 版**（`com.xiaomeng.fategrandorder`）与 **官网 / MyCard 版**（`com.komoe.fgomycard`）。其中 Google Play 版已实测**不需要加速器或代理**——流量走本机真实网络，按国服同样的直连流程抓取；官网 / MyCard 版已接入包名识别、界面「渠道」下拉选择与双渠道自动识别（同装双版时优先识别前台或正在运行的渠道，均未运行时提示先启动或在「渠道」中指定），其完整登录抓包端到端实测后续补齐。首次启动会下载较多资源，耐心等游戏进入标题画面后开始抓包即可。
 
 ### 不支持 🚫
 
@@ -120,7 +120,7 @@
 ## 快速开始 🚀
 
 1. **下载运行**：从 Releases 下 `PaperMoon.exe`，放到一个**可写文件夹**里，双击就行（不用装 Python，不用装别的）。
-2. **选择实例**：选国服还是日服，再选 MuMu 或雷电的实例。
+2. **选择实例**：选国服、日服或台服，再选 MuMu 或雷电的实例（国服或台服同时安装多个渠道时，默认自动识别，也可在「渠道」下拉框手动指定）。
 3. **初始化与检查**：点「初始化环境」，完了再点「检查环境」—— 程序会自己开 ROOT、装证书并核验。
 4. **开始抓包**：点「开始抓包」，助手会重启游戏、自动点过加载提示和标题画面；收到登录响应就停手并保存。
 5. **看结果**：切到「统计」或「数据报告」点「读最新」；或者打开 [Chaldea](https://github.com/chalda-center/chaldea)，在「导入 → Https抓包」里选「从剪贴板导入」。
@@ -157,11 +157,11 @@ A: 图鉴里有随包资料还没收录的新从者。程序算不准就不给�
 
 ## 更新日志 📝
 
+- **v2.3.23 新增台服双渠道自动适配**：台服接入 Google Play 版（`com.xiaomeng.fategrandorder`）与官网 / MyCard 版（`com.komoe.fgomycard`）双渠道自动适配；选台服时抓包页显示「渠道」下拉框并独立记住台服渠道设置，默认自动识别已安装或前台运行版本，同装双版时也可手动指定；环境变量支持 `FGO_TW_CHANNEL`。其中 Google Play 版已实测直连抓包，官网 / MyCard 版完整登录抓包实测后续补齐；国服、日服及统计、报告、攒石功能不变。
 - **v2.3.22 新增数据报告离线备用引擎**：当无头浏览器启动受限、缺少内核或截图失败时，自动切换内置纯 Qt 离线渲染引擎直接生成报告长图，完整支持长图导出与点击更换御主服，不依赖外部浏览器也能正常看图存档；原有无头浏览器主路径及本地 HTML 浏览器兜底保持不变。
 - **v2.3.21 修复高权限下报告渲染早退并新增浏览器兜底**：在无头浏览器参数中阻止 Chromium 138+ / Edge 在管理员权限下自动降权脱离，避免父进程以退出码 0 提前结束；截图全部失败但页面已生成时保留本地 HTML，并显示「在浏览器中打开报告」按钮，可直接查看或打印为 PDF，长图导出仍只在预览有效时可用。
 - **v2.3.20 修复统计资料更新超时与 Windows 代理兼容**：修复单区 15 秒重试预算跨正常步骤共享导致后续小文件误报“超过 30 秒无响应”的问题，并将主数据大文件读取超时放宽至 60 秒；新增 HTTP Keep-Alive 连接池复用、Windows PAC（自动配置脚本）与 SOCKS5/4a 系统代理支持、无效代理安全回退直连、双栈快速建连（Happy Eyeballs），以及同批公共数据源不可达时的跨区短路；更新资料时同步沿用新传输层，原有统计、报告、攒石规划与抓包流程不变。
 - **v2.3.19 修复雷电初始化卡在 VBoxManage 超时**：雷电实例已运行时，若 VBoxManage 90 秒无响应，先用 15 秒快速解析，超时后改走雷电默认 ADB 端口（实例 N 为 5555+2N）直连，并核验安卓版本与实例网卡 MAC；冷启动时最多等 60 秒让雷电建立端口转发，仍不行才回到完整解析。原本能秒回的连接、MuMu 路径、共享 NAT 动态转发与结束清理都不变；直连兜底也失败时会明确说明，不再与旧版报错混在一起。
-- **v2.3.18 修复数据报告空白与素材下载超时**：扩展发现用户目录与注册表中的 Edge / Chrome 内核，无头浏览器返回空页或读取超时时自动切换兼容启动模式并在备用浏览器间合理分摊耗时，同时保留真实前置报错方便排查；素材与立绘读取新增 45 秒总预算、阶段进度提示与切页即停取消机制，网络超时后仍保留已缓存的从者立绘、职阶图标与页面背景继续出图；渲染失败时高对比度提示原因与脱敏诊断日志路径，并在无有效预览图时锁定导出按钮。
 更早的版本见 [Releases](https://github.com/L-Molish/PaperMoon-FGOHelper/releases)。
 
 ## 隐私与数据 🔒
