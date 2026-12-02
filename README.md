@@ -1,4 +1,4 @@
-# FGO抓包助手 v2.3.23 · PaperMoon
+# FGO抓包助手 v2.3.24 · PaperMoon
 
 <p align="center">
   <img src="docs/readme/banner.png" alt="PaperMoon · FGO 抓包助手" width="100%">
@@ -9,18 +9,18 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.3.23-4A90D9" alt="version">
+  <img src="https://img.shields.io/badge/version-2.3.24-4A90D9" alt="version">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4" alt="platform">
   <img src="https://img.shields.io/badge/emulator-MuMu%20%7C%20%E9%9B%B7%E7%94%B5-2EA043?logo=android&logoColor=white" alt="emulator">
   <img src="https://img.shields.io/badge/license-freeware-lightgrey" alt="license">
 </p>
 
 <p align="center">
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.23/PaperMoon.exe">⬇️ 下载</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.24/PaperMoon.exe">⬇️ 下载</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.23/instructions.txt">使用说明</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.24/instructions.txt">使用说明</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.23/SHA256SUMS.txt">文件校验</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.24/SHA256SUMS.txt">文件校验</a>
 </p>
 
 ## 目录
@@ -85,7 +85,7 @@
 - **两种口径**：既算「开池当天手里有多少抽」，也算「把梦火全部刷完之后能有多少抽」。
 - **全量收益精细核算**：自动纳入活动签到、关卡首通奖励、御主任务与活动任务、限时商店、每月 3 金方块换梦火、累计登录天数奖励，以及从者最终再临的圣晶石。
 - **找卡池**：卡池名用 Mooncell 的命名，可以按关键词模糊搜（也认常用外号）；选中后显示卡池横幅和 UP 从者头像，期间限定红框、剧情限定蓝框。
-- **前提要看清楚**：所有未来档期都是推的，**不是官方公告**。国服按日服历史进度平移一年；台服按日服进度顺延实测滞后（2026-11 是 629 天），其中台服 master 已公布的关卡、活动、商店用台服真实日期。资料覆盖范围按「日服排期 + 该区服滞后」算，并且截在真有数据的地方：国服约一年后（当前 2027-11-11），台服约 21 个月后（当前 2028-08-01）——台服落后日服六百多天，能看到的自然更远。点「更新资料」会往前滚。
+- **前提要看清楚**：所有未来档期都是推的，**不是官方公告**。国服按日服历史进度平移一年；台服按日服进度顺延实测滞后（2026-11 是 629 天），其中台服 master 已公布的关卡、活动、商店用台服真实日期。资料覆盖范围按「日服排期 + 该区服滞后」算，并且截在真有数据的地方：国服约一年后（当前 2027-11-14），台服约 21 个月后（当前 2028-08-04）——台服落后日服六百多天，能看到的自然更远。点「更新资料」会往前滚。
 
 ## 支持范围 ✅
 
@@ -153,15 +153,15 @@ A: 自动点击只管游戏启动后的「点击屏幕」和标题登录。碰�
 A: 未来档期都是推的，不是官方公告。国服是把日服同期进度往后推 365 天；台服是往后推实测滞后（2026-11 实测 629 天，会随台服追进度变化），台服已公布的关卡、活动、商店用真实日期，未公布的才是预测，单池可能差几天。拿来规划资源没问题，具体开池时间以官方公告为准。
 
 **Q: 统计页的五星出货率为什么显示为 `--`？**  
-A: 图鉴里有随包资料还没收录的新从者。程序算不准就不给数，直接显示 `--`。点「更新资料」拉到最新图鉴就会恢复。
+A: 图鉴里有随包资料还没收录的新从者。程序算不准就不给数，直接显示 `--`。点「更新资料」拉到最新图鉴就会恢复；如果直连国外资料源受阻，会自动切换国内备用镜像完成更新。
 
 ## 更新日志 📝
 
+- **v2.3.24 统计资料国内镜像兜底与台服独立统计**：为抽卡统计资料新增国内备用镜像兜底通道（支持无代理环境回退更新），细化安全连接握手中断重试与代理回退策略；台服抽卡统计改用独立资料（融合历史全量卡池并保留台服名称），同时更新内置最新统计与攒石资料。
 - **v2.3.23 新增台服双渠道自动适配**：台服接入 Google Play 版（`com.xiaomeng.fategrandorder`）与官网 / MyCard 版（`com.komoe.fgomycard`）双渠道自动适配；选台服时抓包页显示「渠道」下拉框并独立记住台服渠道设置，默认自动识别已安装或前台运行版本，同装双版时也可手动指定；环境变量支持 `FGO_TW_CHANNEL`。其中 Google Play 版已实测直连抓包，官网 / MyCard 版完整登录抓包实测后续补齐；国服、日服及统计、报告、攒石功能不变。
 - **v2.3.22 新增数据报告离线备用引擎**：当无头浏览器启动受限、缺少内核或截图失败时，自动切换内置纯 Qt 离线渲染引擎直接生成报告长图，完整支持长图导出与点击更换御主服，不依赖外部浏览器也能正常看图存档；原有无头浏览器主路径及本地 HTML 浏览器兜底保持不变。
 - **v2.3.21 修复高权限下报告渲染早退并新增浏览器兜底**：在无头浏览器参数中阻止 Chromium 138+ / Edge 在管理员权限下自动降权脱离，避免父进程以退出码 0 提前结束；截图全部失败但页面已生成时保留本地 HTML，并显示「在浏览器中打开报告」按钮，可直接查看或打印为 PDF，长图导出仍只在预览有效时可用。
 - **v2.3.20 修复统计资料更新超时与 Windows 代理兼容**：修复单区 15 秒重试预算跨正常步骤共享导致后续小文件误报“超过 30 秒无响应”的问题，并将主数据大文件读取超时放宽至 60 秒；新增 HTTP Keep-Alive 连接池复用、Windows PAC（自动配置脚本）与 SOCKS5/4a 系统代理支持、无效代理安全回退直连、双栈快速建连（Happy Eyeballs），以及同批公共数据源不可达时的跨区短路；更新资料时同步沿用新传输层，原有统计、报告、攒石规划与抓包流程不变。
-- **v2.3.19 修复雷电初始化卡在 VBoxManage 超时**：雷电实例已运行时，若 VBoxManage 90 秒无响应，先用 15 秒快速解析，超时后改走雷电默认 ADB 端口（实例 N 为 5555+2N）直连，并核验安卓版本与实例网卡 MAC；冷启动时最多等 60 秒让雷电建立端口转发，仍不行才回到完整解析。原本能秒回的连接、MuMu 路径、共享 NAT 动态转发与结束清理都不变；直连兜底也失败时会明确说明，不再与旧版报错混在一起。
 更早的版本见 [Releases](https://github.com/L-Molish/PaperMoon-FGOHelper/releases)。
 
 ## 隐私与数据 🔒
