@@ -1,4 +1,4 @@
-# FGO抓包助手 v2.3.24 · PaperMoon
+# FGO抓包助手 v2.3.25 · PaperMoon
 
 <p align="center">
   <img src="docs/readme/banner.png" alt="PaperMoon · FGO 抓包助手" width="100%">
@@ -9,18 +9,18 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.3.24-4A90D9" alt="version">
+  <img src="https://img.shields.io/badge/version-2.3.25-4A90D9" alt="version">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4" alt="platform">
   <img src="https://img.shields.io/badge/emulator-MuMu%20%7C%20%E9%9B%B7%E7%94%B5-2EA043?logo=android&logoColor=white" alt="emulator">
   <img src="https://img.shields.io/badge/license-freeware-lightgrey" alt="license">
 </p>
 
 <p align="center">
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.24/PaperMoon.exe">⬇️ 下载</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.25/PaperMoon.exe">⬇️ 下载</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.24/instructions.txt">使用说明</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.25/instructions.txt">使用说明</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.24/SHA256SUMS.txt">文件校验</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.25/SHA256SUMS.txt">文件校验</a>
 </p>
 
 ## 目录
@@ -157,11 +157,11 @@ A: 图鉴里有随包资料还没收录的新从者。程序算不准就不给�
 
 ## 更新日志 📝
 
+- **v2.3.25 修复卡池 UP 从者跨职阶/变体错配并强化资料门禁**：重构国服、日服、台服卡池 UP 从者匹配逻辑，支持中/日/英三语括号职阶与变体消歧、两字从者名与日文原名精确匹配，台服历史继承改用完整国服名对照并过滤未实装卡池孤立陪跑，补齐周替池缺失并新增语义校验门禁；原有抓包、统计、报告与攒石规划功能不变。
 - **v2.3.24 统计资料国内镜像兜底与台服独立统计**：为抽卡统计资料新增国内备用镜像兜底通道（支持无代理环境回退更新），细化安全连接握手中断重试与代理回退策略；台服抽卡统计改用独立资料（融合历史全量卡池并保留台服名称），同时更新内置最新统计与攒石资料。
 - **v2.3.23 新增台服双渠道自动适配**：台服接入 Google Play 版（`com.xiaomeng.fategrandorder`）与官网 / MyCard 版（`com.komoe.fgomycard`）双渠道自动适配；选台服时抓包页显示「渠道」下拉框并独立记住台服渠道设置，默认自动识别已安装或前台运行版本，同装双版时也可手动指定；环境变量支持 `FGO_TW_CHANNEL`。其中 Google Play 版已实测直连抓包，官网 / MyCard 版完整登录抓包实测后续补齐；国服、日服及统计、报告、攒石功能不变。
 - **v2.3.22 新增数据报告离线备用引擎**：当无头浏览器启动受限、缺少内核或截图失败时，自动切换内置纯 Qt 离线渲染引擎直接生成报告长图，完整支持长图导出与点击更换御主服，不依赖外部浏览器也能正常看图存档；原有无头浏览器主路径及本地 HTML 浏览器兜底保持不变。
 - **v2.3.21 修复高权限下报告渲染早退并新增浏览器兜底**：在无头浏览器参数中阻止 Chromium 138+ / Edge 在管理员权限下自动降权脱离，避免父进程以退出码 0 提前结束；截图全部失败但页面已生成时保留本地 HTML，并显示「在浏览器中打开报告」按钮，可直接查看或打印为 PDF，长图导出仍只在预览有效时可用。
-- **v2.3.20 修复统计资料更新超时与 Windows 代理兼容**：修复单区 15 秒重试预算跨正常步骤共享导致后续小文件误报“超过 30 秒无响应”的问题，并将主数据大文件读取超时放宽至 60 秒；新增 HTTP Keep-Alive 连接池复用、Windows PAC（自动配置脚本）与 SOCKS5/4a 系统代理支持、无效代理安全回退直连、双栈快速建连（Happy Eyeballs），以及同批公共数据源不可达时的跨区短路；更新资料时同步沿用新传输层，原有统计、报告、攒石规划与抓包流程不变。
 更早的版本见 [Releases](https://github.com/L-Molish/PaperMoon-FGOHelper/releases)。
 
 ## 隐私与数据 🔒
