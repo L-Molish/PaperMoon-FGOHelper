@@ -1,4 +1,4 @@
-# FGO抓包助手 v2.3.25 · PaperMoon
+# FGO抓包助手 v2.3.26 · PaperMoon
 
 <p align="center">
   <img src="docs/readme/banner.png" alt="PaperMoon · FGO 抓包助手" width="100%">
@@ -9,18 +9,18 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.3.25-4A90D9" alt="version">
+  <img src="https://img.shields.io/badge/version-2.3.26-4A90D9" alt="version">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4" alt="platform">
   <img src="https://img.shields.io/badge/emulator-MuMu%20%7C%20%E9%9B%B7%E7%94%B5-2EA043?logo=android&logoColor=white" alt="emulator">
   <img src="https://img.shields.io/badge/license-freeware-lightgrey" alt="license">
 </p>
 
 <p align="center">
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.25/PaperMoon.exe">⬇️ 下载</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.26/PaperMoon.exe">⬇️ 下载</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.25/instructions.txt">使用说明</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.26/instructions.txt">使用说明</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.25/SHA256SUMS.txt">文件校验</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.26/SHA256SUMS.txt">文件校验</a>
 </p>
 
 ## 目录
@@ -58,6 +58,7 @@
 - **数的是历史获得**：五星数按账号历史获得总数算，不是现在背包里还剩多少。
 - **算不准就不显示**：卡池数据缺失，或图鉴里有随包资料还没收录的新从者时，整项显示为 `--` 而不是给个错数字；点「更新资料」拉到最新图鉴后会恢复正常。
 - **按卡池看**：每个卡池的历史总抽数、五星数量、UP 从者出货率都能单独翻。
+- **按从者查找**：点卡池搜索栏里的「按从者查找」，按从者名 / 别名、职阶和星级挑出目标从者，直接筛出他参加过的历史卡池。
 
 ### 数据报告：一张长图看懂账号 🖼️
 
@@ -85,6 +86,7 @@
 - **两种口径**：既算「开池当天手里有多少抽」，也算「把梦火全部刷完之后能有多少抽」。
 - **全量收益精细核算**：自动纳入活动签到、关卡首通奖励、御主任务与活动任务、限时商店、每月 3 金方块换梦火、累计登录天数奖励，以及从者最终再临的圣晶石。
 - **找卡池**：卡池名用 Mooncell 的命名，可以按关键词模糊搜（也认常用外号）；选中后显示卡池横幅和 UP 从者头像，期间限定红框、剧情限定蓝框。
+- **按从者查找**：点搜索栏里的「按从者查找」图标，按名称 / 别名、职阶、星级和「仅看未来 UP」挑从者，直接筛出对应的卡池。
 - **前提要看清楚**：所有未来档期都是推的，**不是官方公告**。国服按日服历史进度平移一年；台服按日服进度顺延实测滞后（2026-11 是 629 天），其中台服 master 已公布的关卡、活动、商店用台服真实日期。资料覆盖范围按「日服排期 + 该区服滞后」算，并且截在真有数据的地方：国服约一年后（当前 2027-11-14），台服约 21 个月后（当前 2028-08-04）——台服落后日服六百多天，能看到的自然更远。点「更新资料」会往前滚。
 
 ## 支持范围 ✅
@@ -160,11 +162,11 @@ A: 这不是助手漏抓，是游戏服务器本身没有保留更早之前的�
 
 ## 更新日志 📝
 
+- **v2.3.26 新增抽卡统计与攒石规划「按从者查找卡池」并更新随包资料**：抽卡统计与攒石规划的卡池搜索栏左侧新增「按从者查找」弹窗，支持按从者名 / 常用别名、职阶、星级与「仅看未来 UP」挑选目标从者并筛选对应历史或未来卡池，内置离线从者头像包与深蓝鎏金未来卡池数量角标并优化高分屏显示与网络复用；同步刷新最新三区随包统计资料（完整保留原有抓包、统计、报告导出与攒石功能）。
 - **v2.3.25 修复卡池 UP 从者跨职阶/变体错配并强化资料门禁**：重构国服、日服、台服卡池 UP 从者匹配逻辑，支持中/日/英三语括号职阶与变体消歧、两字从者名与日文原名精确匹配，台服历史继承改用完整国服名对照并过滤未实装卡池孤立陪跑，补齐周替池缺失并新增语义校验门禁；原有抓包、统计、报告与攒石规划功能不变。
 - **v2.3.24 统计资料国内镜像兜底与台服独立统计**：为抽卡统计资料新增国内备用镜像兜底通道（支持无代理环境回退更新），细化安全连接握手中断重试与代理回退策略；台服抽卡统计改用独立资料（融合历史全量卡池并保留台服名称），同时更新内置最新统计与攒石资料。
 - **v2.3.23 新增台服双渠道自动适配**：台服接入 Google Play 版（`com.xiaomeng.fategrandorder`）与官网 / MyCard 版（`com.komoe.fgomycard`）双渠道自动适配；选台服时抓包页显示「渠道」下拉框并独立记住台服渠道设置，默认自动识别已安装或前台运行版本，同装双版时也可手动指定；环境变量支持 `FGO_TW_CHANNEL`。其中 Google Play 版已实测直连抓包，官网 / MyCard 版完整登录抓包实测后续补齐；国服、日服及统计、报告、攒石功能不变。
 - **v2.3.22 新增数据报告离线备用引擎**：当无头浏览器启动受限、缺少内核或截图失败时，自动切换内置纯 Qt 离线渲染引擎直接生成报告长图，完整支持长图导出与点击更换御主服，不依赖外部浏览器也能正常看图存档；原有无头浏览器主路径及本地 HTML 浏览器兜底保持不变。
-- **v2.3.21 修复高权限下报告渲染早退并新增浏览器兜底**：在无头浏览器参数中阻止 Chromium 138+ / Edge 在管理员权限下自动降权脱离，避免父进程以退出码 0 提前结束；截图全部失败但页面已生成时保留本地 HTML，并显示「在浏览器中打开报告」按钮，可直接查看或打印为 PDF，长图导出仍只在预览有效时可用。
 更早的版本见 [Releases](https://github.com/L-Molish/PaperMoon-FGOHelper/releases)。
 
 ## 隐私与数据 🔒
