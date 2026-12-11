@@ -1,4 +1,4 @@
-# FGO抓包助手 v2.3.28 · PaperMoon
+# FGO抓包助手 v2.3.29 · PaperMoon
 
 <p align="center">
   <img src="docs/readme/banner.png" alt="PaperMoon · FGO 抓包助手" width="100%">
@@ -9,18 +9,18 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.3.28-4A90D9" alt="version">
+  <img src="https://img.shields.io/badge/version-2.3.29-4A90D9" alt="version">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4" alt="platform">
   <img src="https://img.shields.io/badge/emulator-MuMu%20%7C%20%E9%9B%B7%E7%94%B5-2EA043?logo=android&logoColor=white" alt="emulator">
   <img src="https://img.shields.io/badge/license-freeware-lightgrey" alt="license">
 </p>
 
 <p align="center">
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.28/PaperMoon.exe">⬇️ 下载</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.29/PaperMoon.exe">⬇️ 下载</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.28/instructions.txt">使用说明</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.29/instructions.txt">使用说明</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.28/SHA256SUMS.txt">文件校验</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.29/SHA256SUMS.txt">文件校验</a>
 </p>
 
 ## 目录
@@ -163,11 +163,11 @@ A: 这不是助手漏抓，是游戏服务器本身没有保留更早之前的�
 
 ## 更新日志 📝
 
+- **v2.3.29 修复终章全骑复刻等共享保底卡池无法统计并支持多轮合并**：修复同一保底组关联多个轮次卡池时前几轮映射被覆盖的问题（补齐日服终章全骑复刻及国服/日服共计 1134 个轮换卡池映射），支持多轮开放的同保底同名卡池自动合并统计抽数与出货率并在明细标注 `（合N轮）`，同时刷新三区随包统计资料（原有抓包、统计、报告导出与攒石规划功能不变）。
 - **v2.3.28 支持 360 渠道服并刷新随包资料**：国服渠道新增 360 渠道服（包名 `com.bilibili.fgo.qihoo`），已在 MuMu 安卓 12 上完成端到端登录抓包与统计解析实测，可在「渠道」下拉框直接指定或保持自动识别；同时刷新随包统计资料（完整保留原有抓包、统计、数据报告与攒石规划功能）。
 - **v2.3.27 攒石规划支持卡池开池/结束日一键切换与统计区间明示**：在攒石规划卡池预览卡片右上角展示可点击的卡池起止日期（`开池日 ~ 结束日`），默认计算至开池日、点击结束日即可无缝切换计算至关池前（保留当前卡池选择与预览，超出资料范围时自动截断提示）；月度汇总表上方新增实时统计区间说明，并修复圣晶石碎片跨池取整的边界误差，同时刷新随包统计资料（完整保留原有抓包、统计、报告导出与攒石功能）。
 - **v2.3.26 新增抽卡统计与攒石规划「按从者查找卡池」并更新随包资料**：抽卡统计与攒石规划的卡池搜索栏左侧新增「按从者查找」弹窗，支持按从者名 / 常用别名、职阶、星级与「仅看未来 UP」挑选目标从者并筛选对应历史或未来卡池，内置离线从者头像包与深蓝鎏金未来卡池数量角标并优化高分屏显示与网络复用；同步刷新最新三区随包统计资料（完整保留原有抓包、统计、报告导出与攒石功能）。
 - **v2.3.25 修复卡池 UP 从者跨职阶/变体错配并强化资料门禁**：重构国服、日服、台服卡池 UP 从者匹配逻辑，支持中/日/英三语括号职阶与变体消歧、两字从者名与日文原名精确匹配，台服历史继承改用完整国服名对照并过滤未实装卡池孤立陪跑，补齐周替池缺失并新增语义校验门禁；原有抓包、统计、报告与攒石规划功能不变。
-- **v2.3.24 统计资料国内镜像兜底与台服独立统计**：为抽卡统计资料新增国内备用镜像兜底通道（支持无代理环境回退更新），细化安全连接握手中断重试与代理回退策略；台服抽卡统计改用独立资料（融合历史全量卡池并保留台服名称），同时更新内置最新统计与攒石资料。
 更早的版本见 [Releases](https://github.com/L-Molish/PaperMoon-FGOHelper/releases)。
 
 ## 隐私与数据 🔒
