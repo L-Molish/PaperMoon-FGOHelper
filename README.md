@@ -1,4 +1,4 @@
-# FGO抓包助手 v2.3.31 · PaperMoon
+# FGO抓包助手 v2.3.32 · PaperMoon
 
 <p align="center">
   <img src="docs/readme/banner.png" alt="PaperMoon · FGO 抓包助手" width="100%">
@@ -9,18 +9,18 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.3.31-4A90D9" alt="version">
+  <img src="https://img.shields.io/badge/version-2.3.32-4A90D9" alt="version">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4" alt="platform">
   <img src="https://img.shields.io/badge/emulator-MuMu%20%7C%20%E9%9B%B7%E7%94%B5-2EA043?logo=android&logoColor=white" alt="emulator">
   <img src="https://img.shields.io/badge/license-freeware-lightgrey" alt="license">
 </p>
 
 <p align="center">
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.31/PaperMoon.exe">⬇️ 下载</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.32/PaperMoon.exe">⬇️ 下载</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.31/instructions.txt">使用说明</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.32/instructions.txt">使用说明</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.31/SHA256SUMS.txt">文件校验</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.32/SHA256SUMS.txt">文件校验</a>
 </p>
 
 ## 目录
@@ -143,6 +143,9 @@ A: 主界面会逐项列出哪一项没过、为什么、该怎么处理（比�
 **Q: MuMu 12 开了远程桥接，或改成本地连接，还是拿不到 ADB 的 ROOT？**  
 A: 远程桥接和本地连接只影响 ADB 的连接地址。程序仍先走原来的 adb root；只有 adbd 明确拒绝以 ROOT 重启时，才会再试系统 su。系统 su 实际返回 uid=0 才算拿到 ROOT。拿不到 uid=0 时初始化仍然失败，界面会写明 adbd 和 su 都没有。检查环境只看当前 adbd 是不是 ROOT，不会为了检查去执行 su。你换成另一种连接方式，也过不了这一步。
 
+**Q: 找不到 MuMu 12 模拟器，或者选了目录也没用怎么办？**  
+A: 先打开 MuMu 12 再点「自动检测」，或点开「目标模拟器」下拉框底部的「找不到目标模拟器？」，直接点击桌面上的模拟器或多开器窗口自动定位。如果仍无法读取，留意主界面状态栏和左下角「查看日志」里的报错：常见原因是 MuMu 12 版本过旧（需 v4.0 以上），或模拟器与助手的管理员运行权限不一致。
+
 **Q: 为什么模拟器重启后需要恢复证书？**  
 A: 证书是运行时挂载进内存里的，程序不往只读的系统分区（`/system`）写任何东西。模拟器一重启，挂载自然就没了 —— 直接点「开始抓包」会自动重新挂载并核验，不用再点一遍「初始化环境」。
 
@@ -163,11 +166,11 @@ A: 这不是助手漏抓，是游戏服务器本身没有保留更早之前的�
 
 ## 更新日志 📝
 
+- **v2.3.32 修复 MuMu 12 识别盲区并新增下拉框窗口准星定位**：修复仅有一个未启动 MuMu 12 实例时 `MuMuManager` 返回不含 ADB 地址的扁平 JSON 导致列表读取报错的问题，同时兼容数组输出、夹杂日志与 `-v all` 参数回退；扩展手动选目录向上三级查找以支持 MuMu 12 v5.0 `nx_device\12.0\shell` 与 `vms` 子目录，补充注册表 `UninstallString`、`MuMuPlayer-12.0` 等默认路径及运行中进程反推，并将读取失败的首行原因直接显示在状态栏；在「目标模拟器」下拉框末尾新增「找不到目标模拟器？」窗口准星定位入口（支持点击桌面上的模拟器或多开器窗口自动定位并按权限/进程链精准诊断，单实例或匹配窗口自动选中，多开器多实例去重填入列表），同时刷新三区随包统计资料（原有抓包、统计、数据报告与攒石规划功能不变）。
 - **v2.3.31 修复环境检查误报、提速自动登录并加固异常容错**：修复开启模拟器 ROOT 后每次重启仍误报「ADB 尚未取得 ROOT 身份」的问题（检查环境时自动执行一次 `adb root` 提权）；缩短自动点击加载提示与标题画面的检测间隔并跳过非青蓝画面的冗余抓帧；加固多模拟器会话恢复隔离、MITM 线程回收、在线资料流式 gzip 解压上限、报告浏览器管道抽干与 ADB 转发精确匹配，同时保留底层错误原因并刷新三区随包统计资料（原有抓包、统计、报告导出与攒石规划功能不变）。
 - **v2.3.30 修复部分 MuMu12 实例未开加速抓包失败与安卓版本显示“未知”**：修复仅提供 `adbd root` 而无 KernelSU 与系统 `su` 的 MuMu12/15 实例在连通性探测（`select_host`）时因找不到 `su` 误报抓包失败的问题（自动回退内置 `run-as-uid-x86_64` 切换游戏 UID 探测，并优先使用 KernelSU `busybox`）；同步修复 `MuMuManager` 返回空安卓版本时环境检查报错的问题（运行中实例自动通过 ADB `getprop` 补全版本），同时刷新三区随包统计资料（原有抓包、统计、报告导出与攒石规划功能不变）。
 - **v2.3.29 修复终章全骑复刻等共享保底卡池无法统计并支持多轮合并**：修复同一保底组关联多个轮次卡池时前几轮映射被覆盖的问题（补齐日服终章全骑复刻及国服/日服共计 1134 个轮换卡池映射），支持多轮开放的同保底同名卡池自动合并统计抽数与出货率并在明细标注 `（合N轮）`，同时刷新三区随包统计资料（原有抓包、统计、报告导出与攒石规划功能不变）。
 - **v2.3.28 支持 360 渠道服并刷新随包资料**：国服渠道新增 360 渠道服（包名 `com.bilibili.fgo.qihoo`），已在 MuMu 安卓 12 上完成端到端登录抓包与统计解析实测，可在「渠道」下拉框直接指定或保持自动识别；同时刷新随包统计资料（完整保留原有抓包、统计、数据报告与攒石规划功能）。
-- **v2.3.27 攒石规划支持卡池开池/结束日一键切换与统计区间明示**：在攒石规划卡池预览卡片右上角展示可点击的卡池起止日期（`开池日 ~ 结束日`），默认计算至开池日、点击结束日即可无缝切换计算至关池前（保留当前卡池选择与预览，超出资料范围时自动截断提示）；月度汇总表上方新增实时统计区间说明，并修复圣晶石碎片跨池取整的边界误差，同时刷新随包统计资料（完整保留原有抓包、统计、报告导出与攒石功能）。
 更早的版本见 [Releases](https://github.com/L-Molish/PaperMoon-FGOHelper/releases)。
 
 ## 隐私与数据 🔒
