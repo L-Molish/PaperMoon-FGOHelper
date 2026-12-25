@@ -1,4 +1,4 @@
-# FGO抓包助手 v2.3.33 · PaperMoon
+# FGO抓包助手 v2.3.34 · PaperMoon
 
 <p align="center">
   <img src="docs/readme/banner.png" alt="PaperMoon · FGO 抓包助手" width="100%">
@@ -9,18 +9,18 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.3.33-4A90D9" alt="version">
+  <img src="https://img.shields.io/badge/version-2.3.34-4A90D9" alt="version">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4" alt="platform">
   <img src="https://img.shields.io/badge/emulator-MuMu%20%7C%20%E9%9B%B7%E7%94%B5-2EA043?logo=android&logoColor=white" alt="emulator">
   <img src="https://img.shields.io/badge/license-freeware-lightgrey" alt="license">
 </p>
 
 <p align="center">
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.33/PaperMoon.exe">⬇️ 下载</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.34/PaperMoon.exe">⬇️ 下载</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.33/instructions.txt">使用说明</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.34/instructions.txt">使用说明</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.33/SHA256SUMS.txt">文件校验</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.3.34/SHA256SUMS.txt">文件校验</a>
 </p>
 
 ## 目录
@@ -166,11 +166,11 @@ A: 这不是助手漏抓，是游戏服务器本身没有保留更早之前的�
 
 ## 更新日志 📝
 
+- **v2.3.34 独立侧栏导航入口、抓包 ADB 反向隧道回退与随包资料更新**：将「抽卡统计」「数据报告」「攒石规划」从原先的二级页签拆分为左侧独立一级导航入口，点击即可直达对应页面；普通抓包链路在直连电脑抓包端口受阻（如防火墙、火绒或共享 NAT/路由隔离）时自动回退 ADB 反向隧道（`127.0.0.1`）连通并按原流程自动清理，同时在连通性探测失败时附带候选地址与报错摘要，并刷新国服、日服、台服最新随包统计资料（原有抓包、统计、数据报告与攒石规划功能不变）。
 - **v2.3.33 修复系统禁用动画时进度条不动与芙芙静止的问题**：修复在关闭 Windows「动画效果」的环境下运行「检查环境」「初始化环境」或「开始抓包」时运行状态指示器（芙芙）不跑动、且进度条在禁用动画分支未立即重绘的问题，同时刷新三区随包统计资料（原有抓包、统计、数据报告与攒石规划功能不变）。
 - **v2.3.32 修复 MuMu 12 识别盲区并新增下拉框窗口准星定位**：修复仅有一个未启动 MuMu 12 实例时 `MuMuManager` 返回不含 ADB 地址的扁平 JSON 导致列表读取报错的问题，同时兼容数组输出、夹杂日志与 `-v all` 参数回退；扩展手动选目录向上三级查找以支持 MuMu 12 v5.0 `nx_device\12.0\shell` 与 `vms` 子目录，补充注册表 `UninstallString`、`MuMuPlayer-12.0` 等默认路径及运行中进程反推，并将读取失败的首行原因直接显示在状态栏；在「目标模拟器」下拉框末尾新增「找不到目标模拟器？」窗口准星定位入口（支持点击桌面上的模拟器或多开器窗口自动定位并按权限/进程链精准诊断，单实例或匹配窗口自动选中，多开器多实例去重填入列表），同时刷新三区随包统计资料（原有抓包、统计、数据报告与攒石规划功能不变）。
 - **v2.3.31 修复环境检查误报、提速自动登录并加固异常容错**：修复开启模拟器 ROOT 后每次重启仍误报「ADB 尚未取得 ROOT 身份」的问题（检查环境时自动执行一次 `adb root` 提权）；缩短自动点击加载提示与标题画面的检测间隔并跳过非青蓝画面的冗余抓帧；加固多模拟器会话恢复隔离、MITM 线程回收、在线资料流式 gzip 解压上限、报告浏览器管道抽干与 ADB 转发精确匹配，同时保留底层错误原因并刷新三区随包统计资料（原有抓包、统计、报告导出与攒石规划功能不变）。
 - **v2.3.30 修复部分 MuMu12 实例未开加速抓包失败与安卓版本显示“未知”**：修复仅提供 `adbd root` 而无 KernelSU 与系统 `su` 的 MuMu12/15 实例在连通性探测（`select_host`）时因找不到 `su` 误报抓包失败的问题（自动回退内置 `run-as-uid-x86_64` 切换游戏 UID 探测，并优先使用 KernelSU `busybox`）；同步修复 `MuMuManager` 返回空安卓版本时环境检查报错的问题（运行中实例自动通过 ADB `getprop` 补全版本），同时刷新三区随包统计资料（原有抓包、统计、报告导出与攒石规划功能不变）。
-- **v2.3.29 修复终章全骑复刻等共享保底卡池无法统计并支持多轮合并**：修复同一保底组关联多个轮次卡池时前几轮映射被覆盖的问题（补齐日服终章全骑复刻及国服/日服共计 1134 个轮换卡池映射），支持多轮开放的同保底同名卡池自动合并统计抽数与出货率并在明细标注 `（合N轮）`，同时刷新三区随包统计资料（原有抓包、统计、报告导出与攒石规划功能不变）。
 更早的版本见 [Releases](https://github.com/L-Molish/PaperMoon-FGOHelper/releases)。
 
 ## 隐私与数据 🔒
