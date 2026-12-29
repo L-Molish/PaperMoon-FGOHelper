@@ -1,4 +1,4 @@
-# FGO抓包助手 v2.4.2 · PaperMoon
+# FGO抓包助手 v2.4.3 · PaperMoon
 
 <p align="center">
   <img src="docs/readme/banner.png" alt="PaperMoon · FGO 抓包助手" width="100%">
@@ -9,18 +9,18 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.4.2-4A90D9" alt="version">
+  <img src="https://img.shields.io/badge/version-2.4.3-4A90D9" alt="version">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4" alt="platform">
   <img src="https://img.shields.io/badge/emulator-MuMu%20%7C%20%E9%9B%B7%E7%94%B5-2EA043?logo=android&logoColor=white" alt="emulator">
   <img src="https://img.shields.io/badge/license-freeware-lightgrey" alt="license">
 </p>
 
 <p align="center">
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.2/PaperMoon.exe">⬇️ 下载</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.3/PaperMoon.exe">⬇️ 下载</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.2/instructions.txt">使用说明</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.3/instructions.txt">使用说明</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.2/SHA256SUMS.txt">文件校验</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.3/SHA256SUMS.txt">文件校验</a>
 </p>
 
 ## 目录
@@ -167,11 +167,11 @@ A: 这不是助手漏抓，是游戏服务器本身没有保留更早之前的�
 
 ## 更新日志 📝
 
+- **v2.4.3 修复雷电 VM 重复识别、完善抓包探测诊断并优化界面与随包资料**：修复多版本/多目录 `VBoxManage` 查询到同一运行中雷电实例时因按工具目录去重导致误报「发现 2 个匹配 0 号雷电实例的运行中 VM」的问题（改为按 `CfgFile` 与 UUID 合并去重并优先选用当前实例所属工具）；抓包连通性探测补充 `stderr` 捕获与 `uid_mismatch` 提示，便于直定位设备侧异常；优化抓包、统计、攒石规划与羁绊编队页面交互细节，并刷新国服、日服、台服最新随包统计资料及同步国内备用镜像（原有抓包、统计、数据报告、攒石规划与羁绊编队功能不变）。
 - **v2.4.2 新增 B站渠道服**：国服渠道新增 B站渠道服（停运渠道迁移包，已接入包名识别与渠道选择；经静态校验复用现有国服抓包规则，完整登录抓包端到端实测待补），原有抓包、统计、数据报告、攒石规划与羁绊编队功能不变。
 - **v2.4.1 修复支援礼装自动选择并升级官方长方形礼装卡面**：修复羁绊编队支援位礼装选择「自动选择」或「清空礼装」后未自动配置礼装的问题（现支持普通单槽与冠位支援双槽自动择优，自动避开重名礼装、校验冠位奖励槽资格且不占用自有库存与 COST，同时保留「空礼装」与手动锁定语义）；修正「迦勒底晚餐时光」ID 映射（`9404180`，修复此前误标 `9404460`「黑魔术」为可借用晚餐的问题），并将全部 71 张随包羁绊与常用礼装（含黑之圣杯、万华镜及活动羁绊礼装）升级为官方原版长方形卡面，离线直接高清显示，同时刷新三服最新随包统计资料（原有抓包、统计、数据报告、攒石规划与羁绊编队功能不变）。
 - **v2.4.0 羁绊编队与界面优化**：新增羁绊编队功能（自动读取三服抓包从者、礼装、冠位、马修四/五星形态与 COST 上限，多套不同阵容最优推荐并支持单从者手动修正）；关卡选择器按活动、迦勒底之门、自由关卡、白纸化地球同级层级分类，纳入日服最新未来副本按区服进度推算时间并补全推荐等级；对齐紧密从者网格与圣晶石卡池角标，统一待导入页并移除重复外框，同时刷新三服最新随包统计资料。
 - **v2.3.34 独立侧栏导航入口、抓包 ADB 反向隧道回退与随包资料更新**：将「抽卡统计」「数据报告」「攒石规划」从原先的二级页签拆分为左侧独立一级导航入口，点击即可直达对应页面；普通抓包链路在直连电脑抓包端口受阻（如防火墙、火绒或共享 NAT/路由隔离）时自动回退 ADB 反向隧道（`127.0.0.1`）连通并按原流程自动清理，同时在连通性探测失败时附带候选地址与报错摘要，并刷新国服、日服、台服最新随包统计资料（原有抓包、统计、数据报告与攒石规划功能不变）。
-- **v2.3.33 修复系统禁用动画时进度条不动与芙芙静止的问题**：修复在关闭 Windows「动画效果」的环境下运行「检查环境」「初始化环境」或「开始抓包」时运行状态指示器（芙芙）不跑动、且进度条在禁用动画分支未立即重绘的问题，同时刷新三区随包统计资料（原有抓包、统计、数据报告与攒石规划功能不变）。
 更早的版本见 [Releases](https://github.com/L-Molish/PaperMoon-FGOHelper/releases)。
 
 ## 隐私与数据 🔒
