@@ -1,4 +1,4 @@
-# FGO抓包助手 v2.4.4 · PaperMoon
+# FGO抓包助手 v2.4.5 · PaperMoon
 
 <p align="center">
   <img src="docs/readme/banner.png" alt="PaperMoon · FGO 抓包助手" width="100%">
@@ -9,18 +9,18 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.4.4-4A90D9" alt="version">
+  <img src="https://img.shields.io/badge/version-2.4.5-4A90D9" alt="version">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4" alt="platform">
   <img src="https://img.shields.io/badge/emulator-MuMu%20%7C%20%E9%9B%B7%E7%94%B5-2EA043?logo=android&logoColor=white" alt="emulator">
   <img src="https://img.shields.io/badge/license-freeware-lightgrey" alt="license">
 </p>
 
 <p align="center">
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.4/PaperMoon.exe">⬇️ 下载</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.5/PaperMoon.exe">⬇️ 下载</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.4/instructions.txt">使用说明</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.5/instructions.txt">使用说明</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.4/SHA256SUMS.txt">文件校验</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.5/SHA256SUMS.txt">文件校验</a>
 </p>
 
 ## 目录
@@ -112,6 +112,7 @@
 - 魅族（v2.3.14 起）
 - 360（v2.3.28 起）
 - B站渠道服（v2.4.2 起；已接入包名识别与渠道选择，完整登录抓包待补测）
+- 联想（v2.4.5 起；已接入包名识别与渠道选择，完整登录抓包待补测）
 
 **台服（v2.3.7 起，v2.3.23 起支持双渠道自动适配）**：小萌代理版本，包含 **Google Play 版**（`com.xiaomeng.fategrandorder`）与 **官网 / MyCard 版**（`com.komoe.fgomycard`）。其中 Google Play 版已实测**不需要加速器或代理**——流量走本机真实网络，按国服同样的直连流程抓取；官网 / MyCard 版已接入包名识别、界面「渠道」下拉选择与双渠道自动识别（同装双版时优先识别前台或正在运行的渠道，均未运行时提示先启动或在「渠道」中指定），其完整登录抓包端到端实测后续补齐。首次启动会下载较多资源，耐心等游戏进入标题画面后开始抓包即可。
 
@@ -184,11 +185,11 @@ A: 这不是软件漏抓，也不是统计资料没更新（因此包括 Chaldea
 
 ## 更新日志 📝
 
+- **v2.4.5 新增联想渠道服并修复 MuMu 15 ROOT 体检与自动登录卡住问题**：国服渠道新增联想（`com.bilibili.fgo.lenovo`，已接入包名识别与渠道选择，完整登录抓包待补测）；修复 MuMu 15 + KernelSU（仅 `su` 可用）环境下「检查环境」未尝试 `su 0` 兜底导致误报未取得 ROOT、以及初始化 `su` 兜底触发条件偏窄与超时偏短的问题；修复 MuMu 15 下 `dumpsys window` 输出 `mCurrentFocus=null` 时未回退活动焦点导致自动登录卡在「请点击游戏界面」的问题，并放宽单阶段点击上限、切换阶段重置计数与达上限明确提示；补充常见启动与网络排查说明并刷新三服最新随包统计资料（原有抓包、统计、数据报告、攒石规划与羁绊编队功能不变）。
 - **v2.4.4 抽卡统计铭牌重构、MuMu/雷电抓包兼容加固与随包资料更新**：重构抽卡统计页顶部总览卡片为四列均衡排布的 FGO 切角铭牌（展示综合五星出货率与数据报告同款欧非评级、累计五星与有效抽数、平均每五星抽数及累计卡池与年份跨度），左侧嵌入官方圆桌盾召唤环、右侧星环与迦勒底纹章同心对齐咕哒子立绘、底边铺满错落堆叠的官方圣晶石与碎片，同时彻底消除宽屏留白与副文本折行；接入随包内置 `Cinzel` 与明朝衬线字体，同步升级抽卡统计铭牌、历史卡池数值列与攒石规划预测大数字；修复部分 MuMu 12（如明日方舟专版）超级用户服务拒绝 `uid 0` 调用 `su` 导致连通性探测全 `rc=1` 误报断网的问题（自动回退内置 `run-as-uid` 助手并区分 UID 切换失败与网络不通）；初始化环境新增自动清理设备残留系统代理与轻量默认路由自检，环境检查补齐残留代理告警、雷电网络开关关闭检测与网络桥接模式（`nic1=bridged`）明确指引，并刷新国服、日服、台服最新随包统计资料及同步国内备用镜像（原有抓包、统计、数据报告、攒石规划与羁绊编队功能不变）。
 - **v2.4.3 修复雷电 VM 重复识别、完善抓包探测诊断并优化界面与随包资料**：修复多版本/多目录 `VBoxManage` 查询到同一运行中雷电实例时因按工具目录去重导致误报「发现 2 个匹配 0 号雷电实例的运行中 VM」的问题（改为按 `CfgFile` 与 UUID 合并去重并优先选用当前实例所属工具）；抓包连通性探测补充 `stderr` 捕获与 `uid_mismatch` 提示，便于直定位设备侧异常；优化抓包、统计、攒石规划与羁绊编队页面交互细节，并刷新国服、日服、台服最新随包统计资料及同步国内备用镜像（原有抓包、统计、数据报告、攒石规划与羁绊编队功能不变）。
 - **v2.4.2 新增 B站渠道服**：国服渠道新增 B站渠道服（停运渠道迁移包，已接入包名识别与渠道选择；经静态校验复用现有国服抓包规则，完整登录抓包端到端实测待补），原有抓包、统计、数据报告、攒石规划与羁绊编队功能不变。
 - **v2.4.1 修复支援礼装自动选择并升级官方长方形礼装卡面**：修复羁绊编队支援位礼装选择「自动选择」或「清空礼装」后未自动配置礼装的问题（现支持普通单槽与冠位支援双槽自动择优，自动避开重名礼装、校验冠位奖励槽资格且不占用自有库存与 COST，同时保留「空礼装」与手动锁定语义）；修正「迦勒底晚餐时光」ID 映射（`9404180`，修复此前误标 `9404460`「黑魔术」为可借用晚餐的问题），并将全部 71 张随包羁绊与常用礼装（含黑之圣杯、万华镜及活动羁绊礼装）升级为官方原版长方形卡面，离线直接高清显示，同时刷新三服最新随包统计资料（原有抓包、统计、数据报告、攒石规划与羁绊编队功能不变）。
-- **v2.4.0 羁绊编队与界面优化**：新增羁绊编队功能（自动读取三服抓包从者、礼装、冠位、马修四/五星形态与 COST 上限，多套不同阵容最优推荐并支持单从者手动修正）；关卡选择器按活动、迦勒底之门、自由关卡、白纸化地球同级层级分类，纳入日服最新未来副本按区服进度推算时间并补全推荐等级；对齐紧密从者网格与圣晶石卡池角标，统一待导入页并移除重复外框，同时刷新三服最新随包统计资料。
 更早的版本见 [Releases](https://github.com/L-Molish/PaperMoon-FGOHelper/releases)。
 
 ## 隐私与数据 🔒
