@@ -1,4 +1,4 @@
-# FGO抓包助手 v2.4.12 · PaperMoon
+# FGO抓包助手 v2.4.13 · PaperMoon
 
 <p align="center">
   <img src="docs/readme/banner.png" alt="PaperMoon · FGO 抓包助手" width="100%">
@@ -9,18 +9,18 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.4.12-4A90D9" alt="version">
+  <img src="https://img.shields.io/badge/version-2.4.13-4A90D9" alt="version">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4" alt="platform">
   <img src="https://img.shields.io/badge/emulator-MuMu%20%7C%20%E9%9B%B7%E7%94%B5-2EA043?logo=android&logoColor=white" alt="emulator">
   <img src="https://img.shields.io/badge/license-freeware-lightgrey" alt="license">
 </p>
 
 <p align="center">
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.12/PaperMoon.exe">⬇️ 下载 PaperMoon.exe</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.13/PaperMoon.exe">⬇️ 下载 PaperMoon.exe</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.12/instructions.txt">使用说明</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.13/instructions.txt">使用说明</a>
   ·
-  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.12/SHA256SUMS.txt">文件校验</a>
+  <a href="https://github.com/L-Molish/PaperMoon-FGOHelper/releases/download/v2.4.13/SHA256SUMS.txt">文件校验</a>
 </p>
 
 ## 目录
@@ -207,11 +207,11 @@ Box 提供拥有的从者、礼装和羁绊进度；计算还需要从者 Cost�
 
 ## 更新日志
 
+- **v2.4.13 修复部分 MuMu 12 实例证书安装失败**：修复旧安卓实例中证书已装入系统证书库后，仍误报「证书条目过少，已取消覆盖」的问题；跳过空置或条目过少的 Conscrypt 占位证书目录，系统证书库、完整回移库及 Android 14 及以上版本仍严格校验。
 - **v2.4.12 修复公网 IP 环境下抓包资源下载失败**：修复校园网等公网 IP 环境开启抓包后提示「下载资源文件失败」的问题，优先使用私网直连，无可用私网直连时自动尝试 ADB 反向隧道；环境检查同步提示回退方式，保持公网来源防护。
 - **v2.4.11 修复助战站位与系统代理启动顺序**：羁绊编队中未锁定位置的助战仅在前排 1~3 号位自动排布；系统代理确认就绪后再启动游戏，修复标题页「下载资源文件失败」的问题。
 - **v2.4.10 修复满员锁定计算并完善说明**：修复锁定全部自有从者且 Box 中仍有其他候选时羁绊计算报错的问题，保留位置锁定、自动配装及解锁重算；补齐功能与渠道状态说明，刷新界面及报告合成示例。
 - **v2.4.9 补齐羁绊从者并调整图鉴排序**：补全国服领主洛格雷斯、日服苍崎橙子，缺少已拥有从者的资料时提示更新；从者选择与禁用列表按图鉴编号降序，补充「枪龙娘」别名；统一统计表的时间与数值列对齐，刷新三服统计与羁绊资料。
-- **v2.4.8 改善 MuMu 实例列表读取**：管理器返回退出码 5 且无输出时，尝试备用实例查询。
 
 更早的版本见 [Releases](https://github.com/L-Molish/PaperMoon-FGOHelper/releases)。
 
